@@ -597,9 +597,15 @@ export class Editor extends React.PureComponent<
       },
     });
 
-    // Tell third-party libraries and screen-readers that this is an input
-    view.dom.setAttribute("role", "textbox");
-    view.dom.setAttribute("aria-label", "Editor content");
+    if (this.props.cacheOnly) {
+      // The cached copy is a placeholder shown while the live editor loads and
+      // duplicates its content, so it must not be exposed as a second textbox.
+      view.dom.setAttribute("aria-hidden", "true");
+    } else {
+      // Tell third-party libraries and screen-readers that this is an input
+      view.dom.setAttribute("role", "textbox");
+      view.dom.setAttribute("aria-label", "Editor content");
+    }
 
     return view;
   }

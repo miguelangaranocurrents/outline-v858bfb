@@ -410,6 +410,9 @@ class UiStore {
       this.secondaryRightSidebar = panel;
     } else {
       this.rightSidebar = panel;
+      // Persist so that a reload restores the latest state, not a stale one
+      // captured by an unrelated preference change.
+      this.persist();
     }
   };
 
